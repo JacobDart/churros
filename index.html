@@ -3398,7 +3398,7 @@ function generate(subject,stage,count,difficulty,include) {
     if (type==='TAP'||type==='COUNT') choices=options(answer,pool,difficulty);
     if (type==='DRAG') {
       // GPT 검증 반영: 2타일이 항상 역순이 되지 않게 오답 타일을 섞는다.
-      const distractors=[...(pool.every(x=>/[ㄱ-ㅣ]/.test(x))?'ㄱㄴㄷㅁㅂㅅㅇㅈㅏㅓㅗㅜㅡㅣ':'가나다라마바사아자차카타파하')].filter(x=>!pool.includes(x));
+      const distractors=[...(pool.every(x=>/[ㄱ-ㅣ]/.test(x))?'ㄱㄴㄷㅁㅂㅅㅇㅈㅏㅓㅗㅜㅡㅣ':pool.every(x=>/[a-z]/i.test(x))?'abcdefghijklmnopqrstuvwxyz':'가나다라마바사아자차카타파하')].filter(x=>!pool.includes(x));
       choices=shuffle([...pool,...shuffle(distractors).slice(0,pool.length<=2?2:1)]);
       if (choices.join('')===pool.join('')) choices.push(choices.shift());
     }
